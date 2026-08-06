@@ -8,12 +8,12 @@ Scoria cones are relatively small volcanic landforms commonly identified through
 
 *Note on Data:* The DEMs and geological annotations (El Hierro, Mount Etna, Jeju Island) were provided by the Computer Vision and Geological research groups at the University of Genoa. As ongoing academic research, the raw data is not publicly distributed. This repository serves purely as a **portfolio showcase** of the code and methodology.
 
-## 🛠️ Methodology
+## Methodology
 1. **Annotation Refinement**: Fragmented polylines were converted into learnable binary masks using geometric reconstruction, convex-hulls, and Otsu thresholding.
 2. **Terrain Feature Extraction**: Instead of raw elevation, DEMs were transformed into 3 complementary channels: *Texture shading*, *Slope*, and *Roughness* (computed dynamically using a physical 55m sliding window).
 3. **Instance Segmentation**: A pre-trained Mask R-CNN (via `torchvision`) was fine-tuned to predict bounding boxes and pixel-level masks for each scoria cone.
 
-## 📊 Results
+## Results
 The pipeline demonstrates that combining terrain-derived representations, domain-guided annotation refinement, and instance segmentation effectively detects volcanic cones.
 
 | Component | Precision | Recall | F1 | Notes |
@@ -28,10 +28,10 @@ The pipeline demonstrates that combining terrain-derived representations, domain
 *   **Mount Etna:** High recall (**70.28%**) demonstrates real cross-volcano generalization, while the precision drop reveals the impact of domain shift.
 *   **Jeju Island:** A qualitative check yielded 114 visually plausible detections after NMS, confirming robustness even without available ground truth.
 
-## 🚀 Future Work & Limitations
+## Future Work & Limitations
 *   **Mixed-resolution training** (2m and 5m patches) and **domain adaptation** to reduce the performance gap across different geographic regions.
 *   **Fine-tuning** on Mount Etna using a small labeled subset.
 *   **Ground-truth acquisition** for Jeju Island to enable rigorous quantitative evaluation.
 
-## 💻 Technologies Used
+## Technologies Used
 `Python` • `PyTorch` • `Torchvision` • `Rasterio` • `GeoPandas` • `NumPy` • `OpenCV`
